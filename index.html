@@ -168,7 +168,8 @@ h2 em{font-style:italic;color:var(--ac)}
 .case .go:hover .arr{transform:translate(3px,-3px)}.arr{display:inline-block;transition:transform .25s}
 
 /* Products */
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.products{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.products .prod{grid-column:span 2}.products .prod:nth-child(n+4){grid-column:span 3}
 .prod{display:flex;flex-direction:column;position:relative}
 .prod:hover{transform:translateY(-5px);border-color:var(--ac)}
 .prod .logo-mark{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font:600 1.2rem Fraunces,serif;color:var(--ac-ink);background:var(--ac);margin-bottom:22px}
@@ -241,7 +242,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (max-width:1000px){
   .hero{padding:120px 0 70px}.hero .w,.about{grid-template-columns:1fr}
   .deck{height:420px;max-width:620px}
-  .services,.grid{grid-template-columns:1fr 1fr}.products,.stack{grid-template-columns:1fr 1fr}
+  .services,.grid{grid-template-columns:1fr 1fr}.products,.stack{grid-template-columns:1fr 1fr}.products .prod,.products .prod:nth-child(n+4){grid-column:auto}
   .stats{grid-template-columns:1fr 1fr;margin-top:0}
   .case,.case:nth-child(even){grid-template-columns:1fr}
   .case:nth-child(even) .media{order:0;border-left:0}
@@ -303,7 +304,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="stats">
     <div class="card stat rv"><b data-n="8" data-s="+">0</b><span>Years building software</span></div>
     <div class="card stat rv" style="--d:.08s"><b data-n="25" data-s="+">0</b><span>Projects delivered</span></div>
-    <div class="card stat rv" style="--d:.16s"><b data-n="3">0</b><span>SaaS products I own &amp; run</span></div>
+    <div class="card stat rv" style="--d:.16s"><b data-n="4">0</b><span>SaaS products I own &amp; run</span></div>
     <div class="card stat rv" style="--d:.24s"><b data-n="5">0</b><span>Payment &amp; SMS gateways integrated</span></div>
   </div>
 
@@ -315,7 +316,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="card rv">
       <p>I’m <strong>Isaac Quarshie</strong> — a Web &amp; Mobile App Developer, Graphic Designer and Software Engineering Instructor with a Computer Science background from Valley View University.</p>
       <p>I build the whole thing: the website or app people see, the <strong>admin dashboard</strong> the owner uses every day, and the plumbing behind it — <strong>Paystack, Stripe and Mobile Money payments, bulk SMS and OTP</strong>, APIs, databases and hosting.</p>
-      <p>Alongside client work I run my own products — <strong>Nkomo SMS</strong>, <strong>AirtimeBox</strong> and <strong>Nkomo Device</strong> — so I know what it takes to keep software reliable for real customers, not just to launch it.</p>
+      <p>Alongside client work I run my own products — <strong>Nkomo SMS</strong>, <strong>AirtimeBox</strong>, <strong>BayDirector</strong> and <strong>Nkomo Device</strong> — so I know what it takes to keep software reliable for real customers, not just to launch it.</p>
     </div>
     <div class="facts">
       <div class="card fact rv" style="--d:.08s"><span class="ic">◆</span><div><h4>Owner-friendly admin, always</h4><p>Clients update products, prices, photos, jobs and content themselves — no developer needed.</p></div></div>
@@ -332,7 +333,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   </div>
   <div class="services">
     <article class="card svc rv"><span class="n">01</span><h3>Websites &amp; online stores</h3><p>Fast, mobile-first sites with an admin to update everything — shops, menus, bookings, donations and blogs.</p><ul><li>Laravel</li><li>Tailwind</li><li>WordPress</li><li>SEO &amp; sitemaps</li></ul></article>
-    <article class="card svc rv" style="--d:.08s"><span class="n">02</span><h3>Business management systems</h3><p>School, POS, car-wash, susu and church systems with roles, reports, accounting and receipts.</p><ul><li>CodeIgniter</li><li>Laravel</li><li>MySQL</li><li>Reports</li></ul></article>
+    <article class="card svc rv" style="--d:.08s"><span class="n">02</span><h3>Business management systems</h3><p>School, POS, car wash, susu and church systems with roles, reports, accounting and receipts.</p><ul><li>CodeIgniter</li><li>Laravel</li><li>MySQL</li><li>Reports</li></ul></article>
     <article class="card svc rv" style="--d:.16s"><span class="n">03</span><h3>Mobile apps</h3><p>Android and iOS apps for customers, vendors and staff — connected to the same backend as your website.</p><ul><li>Flutter</li><li>Kotlin</li><li>Ionic</li><li>REST APIs</li></ul></article>
     <article class="card svc rv"><span class="n">04</span><h3>Payments &amp; SMS integrations</h3><p>Mobile Money, card and bank payments, split payouts, wallet top-ups, OTP logins and bulk SMS.</p><ul><li>Paystack</li><li>Stripe</li><li>MoMo</li><li>SMS APIs</li></ul></article>
     <article class="card svc rv" style="--d:.08s"><span class="n">05</span><h3>Hosting &amp; maintenance</h3><p>Domain, DNS, SSL, email, VPS and cPanel setup, deployments, backups and ongoing support.</p><ul><li>Linux / VPS</li><li>cPanel</li><li>Apache</li><li>DigitalOcean</li></ul></article>
@@ -397,8 +398,9 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="products">
     <article class="card prod rv"><span class="live">Live</span><span class="logo-mark">N</span><h3>Nkomo SMS</h3><p>Bulk SMS and voice platform for Ghanaian businesses — one wallet for SMS and voice, Sender ID onboarding, credits that never expire, an API and mobile apps.</p><div class="chips"><span>Laravel</span><span>MySQL</span><span>iOS &amp; Android</span></div><a href="https://nkomosms.com" target="_blank" rel="noopener" class="go" style="margin-top:20px;font-weight:600;font-size:.9rem">nkomosms.com ↗</a></article>
     <article class="card prod rv" style="--d:.08s"><span class="live">Live</span><span class="logo-mark">A</span><h3>AirtimeBox</h3><p>Bulk airtime gifting — send airtime to many numbers at once with an SMS, share gift links, and top up a wallet with Paystack.</p><div class="chips"><span>Laravel</span><span>Flutter</span><span>Paystack</span></div><a href="https://airtimebox.com" target="_blank" rel="noopener" class="go" style="margin-top:20px;font-weight:600;font-size:.9rem">airtimebox.com ↗</a></article>
-    <article class="card prod rv" style="--d:.16s"><span class="live soon">In development</span><span class="logo-mark">D</span><h3>Nkomo Device</h3><p>Lets shops sell phones on credit safely — remote lock and unlock, offline lock, and automatic unlock when the customer finishes paying.</p><div class="chips"><span>Kotlin</span><span>Laravel</span><span>Android</span></div></article>
-    <article class="card prod rv" style="--d:.24s"><span class="live soon">Client · launching</span><span class="logo-mark">M</span><h3>Noventis Mall</h3><p>Multi-vendor marketplace — one app for customers and vendors, Paystack split payouts, vendor plans, riders with delivery codes and an admin panel.</p><div class="chips"><span>Flutter</span><span>Laravel</span><span>Filament</span></div></article>
+    <article class="card prod rv" style="--d:.16s"><span class="live">Live</span><span class="logo-mark">B</span><h3>BayDirector</h3><p>Car wash management SaaS — washing bays manage vehicles, services, attendants and commissions, payments and reports from one dashboard.</p><div class="chips"><span>CodeIgniter</span><span>MySQL</span><span>SaaS</span></div></article>
+    <article class="card prod rv" style="--d:.24s"><span class="live soon">In development</span><span class="logo-mark">D</span><h3>Nkomo Device</h3><p>Lets shops sell phones on credit safely — remote lock and unlock, offline lock, and automatic unlock when the customer finishes paying.</p><div class="chips"><span>Kotlin</span><span>Laravel</span><span>Android</span></div></article>
+    <article class="card prod rv" style="--d:.32s"><span class="live soon">Client · launching</span><span class="logo-mark">M</span><h3>Noventis Mall</h3><p>Multi-vendor marketplace — one app for customers and vendors, Paystack split payouts, vendor plans, riders with delivery codes and an admin panel.</p><div class="chips"><span>Flutter</span><span>Laravel</span><span>Filament</span></div></article>
   </div>
 </div></section>
 
@@ -457,9 +459,7 @@ var P = [
   ["saas mob", "Android · device lock", "Nkomo Device", "Remote lock/unlock for phones sold on credit, with offline lock and auto-unlock on full payment.", ["Kotlin","Laravel"], ""],
   ["mob sys", "Multi-vendor marketplace", "Noventis Mall", "Customer + vendor app with Paystack split payouts, vendor plans, riders and delivery codes.", ["Flutter","Laravel","Filament"], ""],
   ["sys", "School management", "Green School Management System", "Fees (including daily transport and feeding collected by class teachers), accounting, admissions and an SMS centre for parents.", ["CodeIgniter","MySQL","SMS"], ""],
-  ["sys", "Washing bay management", "BayDirector", "Car wash management: vehicles, services, attendants, commissions and payments.", ["CodeIgniter","MySQL"], ""],
-  ["sys", "Point of sale", "Berndora POS", "Point of sale for retail shops, with credit sales and SMS payment reminders to customers.", ["POS","SMS"], ""],
-  ["sys", "Client portal", "Braxis Capital Portal", "Investment bank client portal with a secure, redesigned login experience.", ["CodeIgniter","MySQL"], ""],
+  ["saas sys", "SaaS · car wash management", "BayDirector", "Car wash management SaaS for washing bays: vehicles, services, attendants and commissions, payments and reports.", ["CodeIgniter","MySQL","SaaS"], ""],
   ["sys", "Data & airtime sales", "Ebecomlink Data", "Platform for selling mobile data bundles and airtime through the BulkClix API.", ["CodeIgniter","REST API"], "https://data.ebecomlink.com"],
   ["sys", "Susu management", "Kwiksave", "Susu savings software for customer accounts, contributions and payouts.", ["CodeIgniter","MySQL"], ""],
   ["sys", "School management", "Petals Educational Center", "School management for administration, students and academic records, with SMS alerts.", ["CodeIgniter","MySQL"], ""],
